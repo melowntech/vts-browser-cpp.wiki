@@ -6,12 +6,12 @@ Map is the foundation class of the whole application. It keeps track of current 
 
 To create the Map, you have to pass `MapCreateOptions` structure, which contains immutable configuration for the map, such as client-id or disk cache options.
 
-The map is then initialized by calling `dataInitialize`, which is used to pass a fetcher, and `renderInitialize`.
+The map is then initialized by calling `Map::dataInitialize`, which is used to pass a fetcher, and `Map::renderInitialize`.
 Default fetcher is obtained as `Fetcher::create(FetcherOptions())`, or you may use your own content [fetcher](fetcher).
 
 Next, you need to configure callbacks through which the Map tells the application to load [resources](resources).
 
-Lastly a call to `setMapConfigPath` configures an url to a map config and, optionally, an url to authentication token.
+Lastly a call to `Map::setMapConfigPath` configures an url to a map config and, optionally, an url to authentication token.
 
 ```c++
 using namespace vts;
@@ -35,11 +35,11 @@ map.setMapConfigPath("your map config url", "your authentication token url");
 
 ## Main Loop
 
-In the main loop, the map is kept updated by calling `dataTick` and `renderTick`.
+In the main loop, the map is kept updated by calling `Map::dataTick` and `Map::renderTick`.
 
-The `dataTick` will, in turn, call the `load*` callbacks.
-The `renderTick` will call other callbacks, if they are set.
+The `Map::dataTick` will, in turn, call the `load*` callbacks. It also initiates downloads of new resources and handles whatever has finished downloading. It will often access hard drive to use it as a cache for the resources, therefore it may block for a significant time.
 
+The `Map::renderTick` will call other callbacks, if they are set. It updates camera based on the `Map::pan` calls and other changes to navigation. It also determines what to render or what needs to be downloaded.
 Contrary to the name, the render function does not actually render anything. Instead, it only regenerates information needed for the application to do the [rendering](rendering) itself.
 
 ```c++
@@ -54,7 +54,7 @@ while (!shouldApplicationClose)
 
 ## Finalization
 
-Finally, before the map can be destroyed, it is deinitialized by a call to `dataFinalize` and `renderFinalize`.
+Finally, before the map can be destroyed, it is deinitialized by a call to `Map::dataFinalize` and `Map::renderFinalize`.
 
 ```c++
 map.renderFinalize();
