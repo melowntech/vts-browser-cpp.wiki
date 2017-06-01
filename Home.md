@@ -13,14 +13,16 @@ Documentation for the whole vts can be found at [read the docs](https://melown.r
 - [Navigation](navigation) - navigation related functionality
 
 ### Advanced
-- [Credits](credits) - to know who made the map resources
-- [View](view) - changing view in the current map
+- [Credits](credits) - credits where credits due
 - [Search](search) - search on the map
 - [Fetcher](fetcher) - custom content fetcher
+- [View](view) - changing view in the current map
 - [Thread model](threads) - multithreaded applications
 - [Miscellaneous](miscellaneous) - options, statistics, etc.
+- [Buffer](buffer) - managed memory buffer
+- [Math](math) - convenient math functions for use with eigen
 
 ## Example Applications
 
-- Qt Application - minimal application that shows the basic usage of the library.
-- GLFW Application - fairly complete application which shows almost all features available in the library.
+- Qt Application - minimalistic application that shows the basic usage of the library.
+- GLFW Application - fairly complete application which shows (almost) all features available in the library.
