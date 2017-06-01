@@ -15,6 +15,44 @@ Fields `width` and `height` is the resolution of the texture, in pixels.
 Attribute `components` specifies number of bytes (color channels) per pixel.
 Finally, the field `buffer` (of type [Buffer](buffer)) contains the raw data.
 
+Example loading texture using OpenGL:
+```c++
+GLenum findInternalFormat(const GpuTextureSpec &spec)
+{
+    switch (spec.components)
+    {
+    case 1: return GL_R8;
+    case 2: return GL_RG8;
+    case 3: return GL_RGB8;
+    case 4: return GL_RGBA8;
+    }
+}
+
+GLenum findFormat(const GpuTextureSpec &spec)
+{
+    switch (spec.components)
+    {
+    case 1: return GL_RED;
+    case 2: return GL_RG;
+    case 3: return GL_RGB;
+    case 4: return GL_RGBA;
+    }
+}
+
+void loadTexture(ResourceInfo &info, const GpuTextureSpec &spec)
+{
+    GLuint id;
+    glGenTextures(1, &id);
+    glBindTexture(GL_TEXTURE_2D, id);
+    glTexImage2D(GL_TEXTURE_2D, 0, findInternalFormat(spec), spec.width, spec.height, 0, findFormat(spec), GL_UNSIGNED_BYTE, spec.buffer.data());
+    glGenerateMipmap(GL_TEXTURE_2D);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    info.gpuMemoryCost += spec.buffer.size();
+    info.userData = ...
+}
+```
+
 ## Mesh
 
 The structure `GpuMeshSpec` is slightly more complex.
@@ -29,3 +67,36 @@ The type of primitives in this mesh is given by the field `faceMode`.
 All the attributes configuration is in vector field `attributes`, each with fields `type`, `components` (dimensionality), `stride` and `offset`. The stride specifies number of bytes from the beginning of one vertex to the beginning of consecutive one and the offset is number of bytes of the first byte of the first vertex from the beginning of the vertices buffer.
 Finally, the actual data are in [buffers](buffer) `vertices` and `indices`. The count of vertices and indices is given by `verticesCount` and `indicesCount` respectively.
 Each vertex index is 32 bit unsigned int.
+
+Example loading mesh using OpenGL:
+```c++
+void loadMesh(ResourceInfo &info, const GpuMeshSpec &spec)
+{
+    GLuint vao = 0, vbo = 0, vio = 0;
+    glGenVertexArrays(1, &vao);
+    glBindVertexArray(vao);
+    glGenBuffers(1, &vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, spec.vertices.size(), spec.vertices.data(), GL_STATIC_DRAW);
+    if (spec.indicesCount)
+    {
+        glGenBuffers(1, &vio);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vio);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, spec.indices.size(), spec.indices.data(), GL_STATIC_DRAW);
+    }
+    for (unsigned i = 0; i < spec.attributes.size(); i++)
+    {
+        GpuMeshSpec::VertexAttribute &a = spec.attributes[i];
+        if (a.enable)
+        {
+            glEnableVertexAttribArray(i);
+            glVertexAttribPointer(i, a.components, (GLenum)a.type, a.normalized ? GL_TRUE : GL_FALSE, a.stride, (void*)(intptr_t)a.offset);
+        }
+        else
+            glDisableVertexAttribArray(i);
+    }
+    glBindVertexArray(0);
+    info.gpuMemoryCost += spec.vertices.size() + spec.indices.size();
+    info.userData = ...
+}
+```
