@@ -14,6 +14,8 @@ Some interesting fields:
 - `MapOptions::navigationMode` - _azimuthal_, _free_ - the map is locked to the specified mode, _dynamic_ - the map starts at _azimuthal_ and switches to _free_ when appropriate.
 - `MapOptions::searchResultsFilter` - allow the library to filter, reorder and relabel the search results.
 
+Additionally, functions `setLogMask`, `setLogConsole` and `setLogFile` allow the application to control how the library should log. These functions behave the same as for other vts components.
+
 ## Map Callbacks
 
 Callbacks are accessed as `Map::options`. Two callbacks are required: `MapCallbacks::loadTexture` and `MapCallbacks::loadMesh`. The other callbacks are optional.
