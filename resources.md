@@ -8,6 +8,8 @@ The Map takes care of decoding them from any necessary format, however, it needs
 
 A function to load a texture or mesh must take a reference to `ResourceInfo` and `GpuTextureSpec` or `GpuMeshSpec` respectively. The function is obliged to set member `ResourceInfo.userData` which is later used by the map to reference the specific texture or mesh in rendering. It should also set the other members of the `ResourceInfo`, namely `ramMemoryCost` and `gpuMemoryCost` to indicate memory usage by that specific resource.
 
+Note: the `ResourceInfo.userData` is of type `std::shared_ptr<void>`, however it is safe to let it own your data. It *will call the appropriate destructor*. See [http://en.cppreference.com/w/cpp/memory/shared_ptr](http://en.cppreference.com/w/cpp/memory/shared_ptr) for more information.
+
 ## Texture
 
 The structure `GpuTextureSpec` contains all the required information for the application to load the texture to gpu.
