@@ -19,7 +19,8 @@ using namespace vts;
 void loadTexture(ResourceInfo &info, const GpuTextureSpec &spec);
 void loadMesh(ResourceInfo &info, const GpuMeshSpec &spec);
 
-MapCreateOptions optionsMap("your client id");
+MapCreateOptions optionsMap;
+optionsMap.clientId = "your client id";
 Map map(optionsMap);
 
 FetcherOptions optionsFetcher;
@@ -35,19 +36,21 @@ map.setMapConfigPath("your map config url", "your authentication token url");
 
 ## Main Loop
 
-In the main loop, the map is kept updated by calling `Map::dataTick` and `Map::renderTick`.
+In the main loop, the map is kept updated by calling `Map::dataTick`, `Map::renderTickPrepare` and `Map::renderTickRender`.
 
 The `Map::dataTick` will, in turn, call the `load*` callbacks. It also initiates downloads of new resources and handles whatever has finished downloading. It will often access hard drive to use it as a cache for the resources, therefore it may block for a significant time.
 
-The `Map::renderTick` will call other callbacks, if they are set. It updates camera based on the `Map::pan` calls and other changes to navigation. It also determines what to render or what needs to be downloaded.
-Contrary to the name, the render function does not actually render anything. Instead, it only regenerates information needed for the application to do the [rendering](rendering) itself.
+The `Map::renderTickPrepare` does some maintenance tasks. It updates camera based on the `Map::pan` calls and other changes to navigation. It also determines what needs to be downloaded or released. It is meant to be called once on the beginning of each frame.
+
+The `Map::renderTickRender` calls callbacks to retrieve the actual camera for render. Then, it determines what to render. Contrary to the name, the render function does not actually render anything. Instead, it only regenerates information needed for the application to do the [rendering](rendering) itself. This function may be called multiple times per frame, to allow for multi-view rendering and/or stereoscopic projections.
 
 ```c++
 while (!shouldApplicationClose)
 {
   // process event loop, mouse callbacks should call pan and/or rotate
   map.dataTick();
-  map.renderTick(windowWidth, windowHeight);
+  map.renderTickPrepare();
+  map.renderTickRender(windowWidth, windowHeight);
   // actually render all from map.draws()
 }
 ```
