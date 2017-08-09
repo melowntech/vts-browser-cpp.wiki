@@ -77,7 +77,7 @@ Luckily, the attributes configuration is always the same for all vertices in a s
 The type of primitives in this mesh is given by the field `faceMode`.
 All the attributes configuration is in vector field `attributes`, each with fields `type`, `components` (dimensionality), `stride` and `offset`. The stride specifies number of bytes from the beginning of one vertex to the beginning of consecutive one and the offset is number of bytes of the first byte of the first vertex from the beginning of the vertices buffer.
 Finally, the actual data are in [buffers](buffer) `vertices` and `indices`. The count of vertices and indices is given by `verticesCount` and `indicesCount` respectively.
-Each vertex index is 32 bit unsigned int.
+Each vertex index is 16 bit unsigned int.
 
 Example loading mesh using OpenGL:
 ```c++
