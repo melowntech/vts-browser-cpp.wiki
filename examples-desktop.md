@@ -34,6 +34,8 @@ These marks are entirely application specific feature.
 
 Finally, the _Search_ panel shows [search](browser-search) input bar and results.
 
+The application also uses [SDL](https://www.libsdl.org), a library that provides window creation and event handling in a portable way.
+
 
 
 

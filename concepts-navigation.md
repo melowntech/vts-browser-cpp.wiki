@@ -38,14 +38,13 @@ This is the format that the [VTS Browser JS](https://github.com/Melown/vts-brows
 
 These two are the basic navigation modes.
 
-- Free - the camera is allowed to move freely without any restrictions.
-  It considers the planet as a uniform sphere without any notions of poles.
-- Azimuthal - this considers the planet as an actual map and limits the camera to movements in which people should maintain their sense of orientation.
+- Azimuthal - the camera is always aligned north-up and is forbidden to move too close to the poles.
+- Free - yaw rotation is unlimited and the camera may move freely over poles.
 
-However, as the azimuthal mode implies limitations, that are unnecessary in close zoom levels, and as the free mode allows people to lose context, the best option is to somehow switch between these two.
+However, as the azimuthal mode implies limitations that are unnecessary in close zoom levels, and as the free mode allows people to lose context, the best option is to somehow switch between these two.
 
-- Dynamic - the navigation starts as if in azimuthal mode and switches to free mode when the camera gets too close to a pole, or when the camera yaw is changed.
-- Seamless - allows to switch between the two basic modes back and forth based on the zoom level.
+- Dynamic - the navigation starts as if in azimuthal mode and switches to free mode when the camera gets too close to a pole, or when the camera orientation is changed.
+- Seamless - allows to switch between the two basic modes back and forth based on the zoom level with a smooth transition.
 
 
 
