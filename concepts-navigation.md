@@ -2,25 +2,28 @@
 
 ## Pan, Rotate and Zoom
 
-These methos of class `Map` are designed for incremental changes made by user.
-You pass in directly the differences in mouse position since last frame.
-These functions also work with inertia, making all the movements smooth and nice.
+These methods of class `Map` are designed for incremental changes made by user.
+You pass in directly the differences in mouse position since last frame, measured in pixels.
 
 ## Position Point, Rotation, View Extent and Fov
 
-These setters and getters directly change the target position of the map.
-The mode in which they are applied is determined by the `NavigationType` argument.
+These setters/getters directly change/retrieve the target position of the map.
+
+The _point_ is the actual position given in navigation coordinates.
+The _rotation_ is pitch, yaw and roll in degrees.
+The _view extent_ is physical length that should be entirely visible in the camera, at the distance of the center of orbit.
+And the _fov_ (field of view) is angle in degrees, at which the camera sees the view extent.
+
+The distance between camera center and orbit pivot is computed directly from the fov and view extent.
+
+## Navigation Types
+
+Navigation type determines how changes to position (and rotation) are applied.
+There are several options:
 
 - Instant - will immediately apply the change, without any inertia or delay.
 - Quick - is for regular navigation, the camera moves the faster the further it is from the desired value.
 - FlyOver - is designed for flies over long distances with perceptually invariant speed of changes on the screen.
-
-The _point_ is the actual position given in navigation coordinates.
-The _rotation_ is pitch, yaw and roll in degrees.
-The _view extent_ is physical length that should all be visible in the camera, at the distance of the center of orbit.
-And the _fov_ (field of view) is angle in degrees, at which the camera sees the view extent.
-
-The distance between camera center and center of orbit is computed directly from the fov and view extent.
 
 ## Other Methods
 
