@@ -1,6 +1,9 @@
 # VTS Browser IOS
 
-![vts-browser-ios.jpg](vts-browser-ios.jpg)
+[![vts-browser-ios.jpg](vts-browser-ios.jpg)](https://www.youtube.com/watch?v=BP_zyMTHVlg&feature=youtu.be)
+
+(Click the image to play)
+
 
 This application is for iPhones and iPads only.
 

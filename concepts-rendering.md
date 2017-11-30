@@ -22,7 +22,7 @@ This is as simple as:
    Pass the maps draws to this function.
 1. Call `renderer::finalize` to unload all the shaders and other data.
 
-All calls into this library expects a valid OpenGL context has already been created and is bound to the current thread.
+All calls into this library expect a valid OpenGL context has already been created and is bound to the current thread.
 Hovever, the context creation is still left to to the application.
 
 See [vts-browser-minimal](examples-minimal) on how the library is used.
@@ -33,12 +33,12 @@ Structure `DrawTask` has the required data for a single draw.
 The field `DrawTask::mesh` is always valid and is the value set in the field `ResourceInfo::userData`, which should uniquely identify the mesh previously loaded.
 Field `DrawTask::texColor`, if valid, is identifier for a color texture previously loaded.
 It should modulate the color of the whole draw.
-The `DrawTask::color` is color to modulate the whole draw.
+The `DrawTask::color` is color to modulate the whole draw too.
 Field `DrawTask::texMask`, if valid, is used to mask out transparent parts of the mesh.
 Field `DrawTask::externalUv`, if true, signals the application to use second set of uv coordinates.
-Field `DrawTask::mvp` is 4*4 MVP transformation matrix.
-Field `DrawTask::uvm` is 3*3 matrix for uv coordinates transformations.
-The `DrawTask::uvClip` contains left, bottom, right and top margins, in uv coordinate system, that should be discarded in the rendering.
+Field `DrawTask::mvp` is 4x4 MVP transformation matrix.
+Field `DrawTask::uvm` is 3x3 matrix for uv coordinates transformations.
+The `DrawTask::uvClip` contains left, bottom, right and top margins, in external uv coordinate system, that should be discarded in the rendering.
 
 Structure `MapDraws` contains collections of `DrawTask`s separated into several categories.
 The application should first render all `MapDraws::opaque` tasks, then all `MapDraws::transparent` and lastly `MapDraws::infographic`.

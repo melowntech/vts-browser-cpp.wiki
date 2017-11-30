@@ -7,14 +7,13 @@ You may see most of the capabilities of the VTS Browser CPP library here.
 Navigation on the map should be intuitive and is very similar to what is in the web browser counterpart [VTS Browser JS](https://github.com/Melown/vts-browser-js).
 If you find it too slow or too fast, you may change the sensitivity in the _Options_ panel.
 
-One of the greatest advantages of the native c++ library, compared to the web browser, is its speed and fluent [rendering](concepts-rendering).
+In the _Options_ panel, you may switch [different modes of loading resources, navigation modes, rendering options](browser-options) and much more.
+This allows you to test it all and decide which one you like most.
+
+One of the greatest advantages of the native C++ library, compared to the web browser, is its speed and fluent [rendering](concepts-rendering).
 The timing of individual tasks is accessible in the _Statistics_ panel.
 The _Time map_ shows cpu time spent in the VTS library and _Time app_ is time spent afterwards in processing gui, events and so on.
 The _Time frame_ shows total time of a single frame, including waiting for v-sync.
-
-In the _Options_ panel, you may switch [different modes of loading resources, navigation modes, rendering options](browser-options) and much more.
-This allows you to test it all and decide which one you like most.
-It also provides some initial insight into the inner workings of the library.
 
 The _Statistics_ panel shows [further information](browser-statistics), that is available from the library.
 There are number of resources in different stages, memory consumption estimates, number of nodes traversed and rendered etc.

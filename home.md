@@ -20,6 +20,10 @@ Moreover, there are several example applications:
 - [vts-browser-ios](examples-ios) - simple application with touch controls
 - [vts-browser-minimal](examples-minimal) - minimal skeleton for a VTS enabled application
 
+Dependency graph:
+
+![vts-browser-architecture.png](vts-browser-architecture.png)
+
 ## Library Concepts
 
 The library usage is explained in [Concepts](concepts-concepts).

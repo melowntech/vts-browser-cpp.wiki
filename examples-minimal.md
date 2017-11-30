@@ -11,6 +11,8 @@ You may look at its [source code](https://github.com/Melown/vts-browser-cpp/blob
 
 The example uses [SDL](https://www.libsdl.org), a library that provides window creation and event handling capabilities in a portable way.
 
+It also uses the rendering library that is part of this repository too.
+
 
 
 
