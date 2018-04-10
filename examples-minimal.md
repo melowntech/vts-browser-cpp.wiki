@@ -7,7 +7,7 @@ You may navigate on the map with mouse.
 
 It is designed to be as small as possible, just to give an initial insight on how to begin writing an application on your own.
 The entire application has less than 200 lines of code.
-You may look at its [source code](https://github.com/Melown/vts-browser-cpp/blob/master/browser/src/vts-browser-minimal/main.cpp).
+You may look at its [source code in C++](https://github.com/Melown/vts-browser-cpp/blob/master/browser/src/vts-browser-minimal-cpp/main.cpp) or [source code in C](https://github.com/Melown/vts-browser-cpp/blob/master/browser/src/vts-browser-minimal-c/main.c).
 
 The example uses [SDL](https://www.libsdl.org), a library that provides window creation and event handling capabilities in a portable way.
 
