@@ -12,6 +12,7 @@
 - [Concepts](concepts-concepts)
 - [Skeleton](concepts-skeleton)
 - [Navigation](concepts-navigation)
+- [Camera](concepts-camera)
 - [Rendering](concepts-rendering)
 - [Threads](concepts-threads)
 
