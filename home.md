@@ -11,14 +11,14 @@ This wiki, on the other hand, focuses solely on the browser library documentatio
 
 This repository contains two libraries:
 
-- [vts-browser](browser-browser) - the core library that implements VTS client
+- [vts-browser](browser-browser) - the core library that implements VTS browser
 - [vts-renderer](renderer-renderer) - OpenGL/ES based rendering library
 
 Moreover, there are several example applications:
 
-- [vts-browser-desktop](examples-desktop) - comprehensive application build for linux desktop
+- [vts-browser-desktop](examples-desktop) - comprehensive application build for desktops
 - [vts-browser-ios](examples-ios) - simple application with touch controls
-- [vts-browser-minimal](examples-minimal) - minimal skeleton for a VTS enabled application
+- [vts-browser-minimal](examples-minimal) - skeleton for a simple application
 
 Dependency graph:
 
