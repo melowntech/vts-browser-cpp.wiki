@@ -10,9 +10,9 @@ If that is too long, one may use `MapCredits::textShort`, which produces a short
 Alternatively, you may format the attributions in any way you want, based on the structured data provided.
 The attributions are split into multiple scopes.
 Currently `MapCredits::imagery` (meshes and textures) and `MapCredits::data` (country borders, street names, etc.).
-Each of the scopes contains a vector of `MapCredits::Credit` structures, which contains `notice` (name of the contributor), `url` (if any), `hits` (number of uses of that particular attribution in the current map) and `maxLod` (maximum lod, where this attributions was used).
+Each of the scopes contains a vector of `MapCredits::Credit` structures, which contains `notice` (name of the contributor), `url` (if any), `hits` (number of uses of that particular attribution in the current map) and `maxLod` (maximum lod, where this attribution was used).
 
-The credits are updated in the call to `Map::renderTick`.
+The credits are updated in the call to `Map::renderTickPrepare` (with one frame delay).
 
 
 

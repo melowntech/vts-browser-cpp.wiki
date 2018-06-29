@@ -9,6 +9,3 @@ These documents explain the basics on how to use different aspects of the librar
   It also explains the rendering process without the rendering library including the management of resources.
 - [Threads](concepts-threads) - This explains how the library can be used in multithreaded environment.
 
-
-
-

@@ -2,25 +2,25 @@
 
 The browser library is completly rendering api agnostic.
 You may use it with DirectX, Vulkan, Metal, OpenGL or anything else.
-However, it is designed to be used mostly with OpenGL and some mapping or data reorganization might need to be done.
+However, it is designed to be used mostly with OpenGL and some mapping or data reorganization might be needed otherwise.
 
-Yet the rendering is integral part of the VTS browser and, therefore, a second library is provided, which does all the actual rendering using OpenGL.
+Yet the rendering is integral part of the VTS browser and, therefore, a second library is provided, which does all the actual rendering using OpenGL or OpenGL ES.
 
 Using the rendering library makes it a lot simpler to start the development of an application on top of VTS Browser CPP.
-And the library is updated to reflect any changes in the browser.
 
-The rendering library requires OpenGL version 3.0 or OpenGL ES 2.0.
+The rendering library requires OpenGL version 3.3 or OpenGL ES 3.0.
 
 ## Rendering With the Renderer Library
 
 This is as simple as:
 
-1. Call `renderer::loadGlFunctions` and pass it a function that retrieves OpenGL function pointers.
+1. Create instance of `renderer::Renderer`.
+1. Call `renderer::loadGlFunctions` and pass it a function that retrieves OpenGL function pointers. This is only necessary once.
 1. Set resource load callbacks.
-1. Call `renderer::initialize`, which loads shaders and other data.
-1. Call `renderer::render` in each frame.
-   Pass the maps draws to this function.
-1. Call `renderer::finalize` to unload all the shaders and other data.
+1. Call `Renderer::initialize`, which loads shaders and other data.
+1. Call `Renderer::render` every frame.
+   Pass the `Map` pointer to this function.
+1. Call `Renderer::finalize` to unload all the shaders and other data.
 
 All calls into this library expect a valid OpenGL context has already been created and is bound to the current thread.
 Hovever, the context creation is still left to to the application.
@@ -33,15 +33,15 @@ Structure `DrawTask` has the required data for a single draw.
 The field `DrawTask::mesh` is always valid and is the value set in the field `ResourceInfo::userData`, which should uniquely identify the mesh previously loaded.
 Field `DrawTask::texColor`, if valid, is identifier for a color texture previously loaded.
 It should modulate the color of the whole draw.
-The `DrawTask::color` is color to modulate the whole draw too.
-Field `DrawTask::texMask`, if valid, is used to mask out transparent parts of the mesh.
+The `DrawTask::color` is an uniform color to modulate the whole draw too.
+Field `DrawTask::texMask`, if valid, is used to mask out invalid parts of the mesh.
 Field `DrawTask::externalUv`, if true, signals the application to use second set of uv coordinates.
-Field `DrawTask::mvp` is 4x4 MVP transformation matrix.
-Field `DrawTask::uvm` is 3x3 matrix for uv coordinates transformations.
+Field `DrawTask::mv` is 4x4 model-view transformation matrix.
+Field `DrawTask::uvm` is 3x3 matrix for uv coordinates transformation.
 The `DrawTask::uvClip` contains left, bottom, right and top margins, in external uv coordinate system, that should be discarded in the rendering.
 
 Structure `MapDraws` contains collections of `DrawTask`s separated into several categories.
-The application should first render all `MapDraws::opaque` tasks, then all `MapDraws::transparent` and lastly `MapDraws::infographic`.
+The application should first render all `MapDraws::opaque` tasks, then all `MapDraws::transparent`, then `MapDraws::geodata` and optionally also `MapDraws::infographic`.
 The _opaque_ tasks may be rendered in any order the application sees fit, but the _transparent_ tasks are expected to be rendered in the specified order.
 Moreover, the application is, of course, free to render anything in between these categories.
 
@@ -49,7 +49,7 @@ The `MapDraws::camera` also contains all relevant information about the camera u
 
 ### Resources
 
-The library needs to work with two types of [resources](browser-resources): textures and meshes.
+The library needs to work with two types of resources: textures and meshes.
 
 The Map takes care of decoding them from any transfer format, however, it needs to pass it to the application for it to render them.
 The application configures callbacks for that reason.
@@ -60,16 +60,19 @@ A function to load a texture or mesh must take a reference to `ResourceInfo` and
 The function is obliged to set member `ResourceInfo.userData`, which is later used by the map to reference the specific texture or mesh in rendering.
 It should also set all the other members of the `ResourceInfo`, namely `ramMemoryCost` and `gpuMemoryCost` to indicate memory usage by that specific resource.
 
-Note: the `ResourceInfo.userData` is of type `std::shared_ptr<void>`, however it is safe to let it own your data.
-It *will call the appropriate destructor*.
-See [http://en.cppreference.com/w/cpp/memory/shared_ptr](http://en.cppreference.com/w/cpp/memory/shared_ptr) for more information.
+Note: the `ResourceInfo.userData` is of type `std::shared_ptr<void>`.
+You may, however, use it with any class you wish.
+For example: `resourceInfo.userData = std::make_shared<MyTextureClass>();`.
+Despite the pointer beeing cast to void, the shared_ptr *will call the appropriate destructor* eventually.
 
 #### Texture
 
 The structure `GpuTextureSpec` contains all the required information for the application to load the texture to gpu.
 Fields `width` and `height` is the resolution of the texture, in pixels.
-Attribute `components` specifies number of bytes (color channels) per pixel.
-Finally, the field `buffer` (of type [Buffer](browser-buffer)) contains the raw data.
+Attribute `components` specifies number of color channels per pixel.
+Attribute `type` defines type for each pixel and is, naturally, same for all channels.
+The field `buffer` (of type [Buffer](browser-buffer)) contains the raw data.
+Finally, the attributes `filterMode` and `wrapMode` define how the texture should be configured.
 
 #### Mesh
 

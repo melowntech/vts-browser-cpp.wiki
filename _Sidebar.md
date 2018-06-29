@@ -19,25 +19,20 @@
 ### Browser:
 
 - [Browser](browser-browser)
-- [boost-program-options](browser-boost-program-options)
-- [credits](browser-credits)
-- [log](browser-log)
-- [options](browser-options)
-- [statistics](browser-statistics)
-- [buffer](browser-buffer)
-- [draws](browser-draws)
-- [map](browser-map)
-- [resources](browser-resources)
-- [view](browser-view)
-- [celestial](browser-celestial)
-- [fetcher](browser-fetcher)
-- [math](browser-math)
-- [search](browser-search)
+- [Buffer](browser-buffer)
+- [Callbacks](browser-callbacks)
+- [Celestial](browser-celestial)
+- [Credits](browser-credits)
+- [Draws](browser-draws)
+- [Fetcher](browser-fetcher)
+- [Options](browser-options)
+- [Search](browser-search)
+- [Statistics](browser-statistics)
+- [View](browser-view)
 
 ### Renderer:
 
 - [Renderer](renderer-renderer)
-- [Classes](renderer-classes)
 
 
 

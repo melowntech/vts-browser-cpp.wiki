@@ -5,14 +5,14 @@
 Documentation for the whole VTS can be found at [read the docs](https://melown.readthedocs.io/).
 It focuses on general explanation of the technology like map configurations, reference frames, surfaces, bound layers etc.
 
-This wiki, on the other hand, focuses solely on the browser library documentation.
+This wiki, on the other hand, focuses solely on the native browser libraries.
 
 ## Repository Contents
 
 This repository contains two libraries:
 
-- [vts-browser](browser-browser) - the core library that implements VTS browser
-- [vts-renderer](renderer-renderer) - OpenGL/ES based rendering library
+- [libvts-browser](browser-browser) - the core library that implements VTS browser
+- [libvts-renderer](renderer-renderer) - OpenGL and OpenGL ES based rendering library
 
 Moreover, there are several example applications:
 
@@ -26,7 +26,7 @@ Dependency graph:
 
 ## Library Concepts
 
-The library usage is explained in [Concepts](concepts-concepts).
+The libraries usage is explained in [Concepts](concepts-concepts).
 It explains, in a tutorial like way, the basics of the API.
 It is designed to start with simple tasks and progress towards more advanced topics.
 
@@ -34,6 +34,9 @@ It is designed to start with simple tasks and progress towards more advanced top
 
 Lastly, there is reference manual for both libraries: [browser](browser-browser) and [renderer](renderer-renderer).
 
+## Other Related Repositories
 
+- [Build Wrapper](https://github.com/Melown/vts-browser-cpp-build-wrapper) - a wrapper that embeds build scripts for all 3rd-party dependencies
+- [Unity 3D Plugin](https://github.com/Melown/vts-browser-unity-plugin) - VTS browser integration plugin for Unity 3D game engine
 
 
