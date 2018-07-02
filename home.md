@@ -26,13 +26,14 @@ Dependency graph:
 
 ## Library Concepts
 
-The libraries usage is explained in [Concepts](concepts-concepts).
-It explains, in a tutorial like way, the basics of the API.
+The libraries usage is explained in [Concepts](concepts-concepts), in a tutorial like way.
 It is designed to start with simple tasks and progress towards more advanced topics.
 
 ## API Reference
 
-Lastly, there is reference manual for both libraries: [browser](browser-browser) and [renderer](renderer-renderer).
+Reference manual for both libraries: [browser](browser-browser) and [renderer](renderer-renderer).
+
+Anyway, the most up-to-date, complete and accurate API documentation are comments directly in the header files.
 
 ## Other Related Repositories
 
