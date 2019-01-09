@@ -7,6 +7,16 @@ We highly recommend to take a look at the [minimal application example](examples
 Map class is the foundation of the whole application.
 It keeps track of current map config, maintains all resources, decides on what to download, what to render and so on.
 
+## Camera
+
+Camera defines where on the planet is the viewer, in which direction is it looking and several other properties.
+It also provides the application (or the rendering library) with lists of meshes that should be rendered.
+
+## Navigation
+
+Navigation provides panning, zooming and rotation operations to the camera, all based on simple inputs such as relative mouse movement.
+It is also capable of smooth and perceptually invariant fly overs to potentially distant points.
+
 ## Initialization
 
 To create the Map, you have to pass `MapCreateOptions` structure, which contains immutable configuration for the map, such as client-id or disk cache options.
@@ -20,20 +30,18 @@ Lastly a call to `Map::setMapConfigPath` configures an url to a map config and, 
 
 ## Main Loop
 
-In the main loop, the map is kept updated by calling `Map::dataTick`, `Map::renderTickPrepare` and `Map::renderTickRender`.
+In the main loop, the map is kept updated by calling `Map::dataTick` and `Map::renderTick`.
 
 The `Map::dataTick` will, in turn, call the `load*` callbacks, which are used to pass necessary resources to the application.
 
-The `Map::renderTickPrepare` does some maintenance tasks.
-It updates camera based on the `Map::pan` calls and other changes to navigation.
-It also determines what needs to be downloaded or released.
-It is meant to be called once on the beginning of each frame.
+The `Map::renderTick` accounts for all the changes and elapsed time.
+It updates all linked navigations and cameras.
+It decides what each camera should render.
+It decides what new resources needs to be downloaded.
+It clears some no longer needed resources. Etc.
 
-The `Map::renderTickRender` calls optional callbacks to retrieve the actual camera for render.
-Then, it determines what to render.
 Contrary to the name, the render function does not actually render anything.
 Instead, it only regenerates information needed for the application to do the [rendering](concepts-rendering) itself.
-This function may be called multiple times per frame, to allow for multi-view rendering and/or stereoscopic projections.
 
 ## Finalization
 

@@ -12,7 +12,7 @@ Its size is given by `Buffer::size`.
 
 The buffer cannot be implicitly copied. Instead, one has to use method `Copy`. The buffer is movable.
 
-Functions `writeLocalFileBuffer` and `readLocalFileBuffer` is fast way to read or write whole file to or from a buffer.
+Functions `writeLocalFileBuffer` and `readLocalFileBuffer` provide fast way to read or write whole file to or from a buffer.
 Function `readInternalMemoryBuffer` allows to read some data which were compiled into the library.
 
 Class `detail::Wrapper` may be used to read data from the buffer as if it was a standard stream.

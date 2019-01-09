@@ -21,13 +21,8 @@
 - [Browser](browser-browser)
 - [Buffer](browser-buffer)
 - [Callbacks](browser-callbacks)
-- [Celestial](browser-celestial)
-- [Credits](browser-credits)
-- [Draws](browser-draws)
 - [Fetcher](browser-fetcher)
-- [Options](browser-options)
 - [Search](browser-search)
-- [Statistics](browser-statistics)
 - [View](browser-view)
 
 ### Renderer:

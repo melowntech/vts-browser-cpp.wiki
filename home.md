@@ -4,6 +4,7 @@
 
 Documentation for the whole VTS can be found at [read the docs](https://melown.readthedocs.io/).
 It focuses on general explanation of the technology like map configurations, reference frames, surfaces, bound layers etc.
+It also contains complete documentation for server components.
 
 This wiki, on the other hand, focuses solely on the native browser libraries.
 

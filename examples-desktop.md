@@ -20,7 +20,7 @@ There are number of resources in different stages, memory consumption estimates,
 
 The _Position_ panel shows where in the map you are looking at, in what rotation and other information.
 It also allows to change in what SRS are the coordinates shown.
-And the entire position can be copied to or from clipboard.
+The entire position can be copied to or from clipboard.
 
 The _Views_ panel allows to switch in between multiple map config urls, if they were provided when launching the program.
 Furthermore, you may change between the named [views](browser-view) that are available in some map configurations, or design one of your own.

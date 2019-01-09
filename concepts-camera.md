@@ -1,39 +1,30 @@
 # Camera
 
 For some application, the default navigation may not be applicable and you may want to have exact control over the camera.
-This is achievable through these optional camera callbacks.
 
-From inside the `Map::renderTickRender` a series of callbacks are always called, in the order in which they are listed here.
+## Viewport size
 
-## cameraOverrideEye
+It is used to determine which LODs should be rendered.
+It is set in pixels.
 
-This callback allows the application to read the current camera eye position (based on the default navigation) or, optionally, to change the eye position.
+## View
 
-## cameraOverrideTarget
+Can be set in two ways.
 
-This allows to read and/or change the focus point of the camera. When used in conjunction with the default navigation, this point corresponds to the (objective) position point.
+- As a triplet of eye position, target position and up vector.
+  They are given in physical SRS.
+  When some resources needs to be downloaded, their priority is computed by their distance to the target given here.
 
-## cameraOverrideUp
+- As view matrix directly.
+  Resource priorities are given by distance from the camera origin.
 
-Here you may read or write (normalized) vector that corresponds to the local up direction.
+## projection
 
-## cameraOverrideView
+Projection parameters may also be set in two ways.
 
-At this point, the entire view matrix is computed from the two points and up vector. This callback allows you to read the matrix or to change it. The matrix must be a valid view matrix in OpenGL conventions.
+- As a triplet of fov (in degrees), near plane and far plane distances (in physical units).
 
-## cameraOverrideFovAspectNearFar
+- As projection matrix directly.
+  This allows eg. to create projections valid for individual eyes in stereoscopic rendering.
 
-This callback allows to read and modify some of the most commonly used parameters for the projection matrix.
-The Fov is vertical field of view in degrees.
-The Aspect is ratio of viewport sides.
-And the Near and Far are distances in front of the camera at which the rendering will be clipped.
-
-## cameraOverrideProj
-
-Finally, the projection matrix is computed and again provided to the application to change it. The matrix must be a valid projection matrix in OpenGL conventions.
-
-# Notes
-
-All _length_ units in these callbacks are in physical units (usually meters).
-
-It is not needed to set all the callbacks if the default values are applicable.
+Method suggestedNearFar can be used to compute reasonably good near and far projection plane distances based on previously set view properties.

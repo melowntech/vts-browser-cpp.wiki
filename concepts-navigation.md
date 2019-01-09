@@ -2,7 +2,7 @@
 
 ## Pan, Rotate and Zoom
 
-These methods of class `Map` are designed for incremental changes made by user.
+These methods of class `Navigation` are designed for incremental changes made by user.
 You pass in directly the differences in mouse position since last frame, measured in pixels.
 
 ## Position Point, Rotation, View Extent and Fov
@@ -27,9 +27,7 @@ There are several options:
 
 ## Other Methods
 
-Method `Map::resetPositionAltitude` will move the current position vertically to sit directly on the terrain.
-
-Method `Map::resetPositionRotation` will realign the camera to look straight down onto the map with top pointing towards north.
+Method `Map::resetAltitude` will move the current position vertically to sit directly on the terrain.
 
 Methods `Map::setPositionJson` and `Map::getPositionJson` set or retrieve current position as a single json-encoded string.
 This is the format that is used in the map config itself.
