@@ -1,6 +1,6 @@
 # Fetcher
 
-Fetcher is responsible for downloading map resources and providing them as a [buffer](buffer) to the library.
+Fetcher is responsible for downloading map resources and providing them as a [buffer](browser-buffer) to the library.
 The library provides default fetcher based on libcurl (linux) or NSURLConnection (iOS), but the application may use its own.
 
 ## Writing Custom Fetcher
@@ -19,7 +19,7 @@ This method must not block.
 Whenever the fetcher finishes a task (successfully or not), it should fill in all response-related fields it can, and call `FetchTask::fetchDone`.
 Field `FetchTask::replyCode` should contain the _http status code_.
 If the client is beeing redirected, the new address goes to the field `FetchTask::replyRedirectUrl`.
-If the download was successful, [buffer](buffer) `FetchTask::contentData` should be filled with the response data (without any headers) and `FetchTask::contentType` should be the content of http header _Content-Type_.
+If the download was successful, [buffer](browser-buffer) `FetchTask::contentData` should be filled with the response data (without any headers) and `FetchTask::contentType` should be the content of http header _Content-Type_.
 The method `FetchTask::fetchDone` may be called from any thread.
 
 ***
