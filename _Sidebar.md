@@ -4,8 +4,8 @@
 ### Examples:
 
 - [vts-browser-desktop](examples-desktop)
-- [vts-browser-ios](examples-ios)
 - [vts-browser-minimal](examples-minimal)
+- [vts-browser-ios](examples-ios)
 
 ### Concepts:
 

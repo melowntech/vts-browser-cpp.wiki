@@ -30,6 +30,8 @@ As those callbacks are used to pass the textures and meshes to the gpu, an OpenG
 The best way is to have two OpenGL contexts that are configured to share resources.
 This works surprisingly good on desktop computers as well as on iPhones and iPads.
 
+Naturally, this applies only when you use the vts rendering library too.
+
 ## Content Fetcher
 
 The browser is designed in a way such that the content fetcher may also use separate thread(s).

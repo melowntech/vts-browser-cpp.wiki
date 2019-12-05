@@ -119,4 +119,7 @@ and field handle of type `FontHandle`, which can later on be used to request fur
 
 The additional parts are, sometime after requesting, provided as regular textures and contain signed distance fields for the glyphs.
 
+#### Geodata
+
+TBD
 

@@ -1,7 +1,7 @@
 # Fetcher
 
-Fetcher is responsible for downloading map resources and providing them as a [buffer](browser-buffer) to the library.
-The library provides default fetcher based on libcurl (linux) or NSURLConnection (iOS), but the application may use its own.
+Fetcher is responsible for downloading resources and providing them as a [buffer](browser-buffer) to the library.
+The library provides default fetcher based on libcurl on linux or other platform specific implementations, but the application may use its own.
 
 ## Writing Custom Fetcher
 
@@ -9,7 +9,7 @@ The custom fetcher must be a class derived from `Fetcher` and must implement all
 
 Methods `Fetcher::initialize` and `Fetcher::finalize` signals the fetcher to initialize or deinitialize itself.
 They are provided mainly for convenience, and may found some use in a multithreaded environment.
-The default fetcher may be initialized multiple times without problems (so it can be used in multiple maps).
+The default fetcher on linux may be initialized multiple times without problems (so it can be used in multiple maps).
 
 Method `Fetcher::fetch` is called by the library whenever it needs to download a resource.
 It will pass a shared pointer to `FetchTask`.
@@ -19,7 +19,8 @@ This method must not block.
 Whenever the fetcher finishes a task (successfully or not), it should fill in all response-related fields it can, and call `FetchTask::fetchDone`.
 Field `FetchTask::replyCode` should contain the _http status code_.
 If the client is beeing redirected, the new address goes to the field `FetchTask::replyRedirectUrl`.
-If the download was successful, [buffer](browser-buffer) `FetchTask::contentData` should be filled with the response data (without any headers) and `FetchTask::contentType` should be the content of http header _Content-Type_.
+If the download was successful, [buffer](browser-buffer) `FetchTask::contentData` should be filled with the response data (without any headers)
+and `FetchTask::contentType` should be the content of http header _Content-Type_.
 The method `FetchTask::fetchDone` may be called from any thread.
 
 ***
