@@ -4,60 +4,75 @@ The browser library is completely rendering api agnostic.
 You may use it with DirectX, Vulkan, Metal, OpenGL or anything else.
 However, it is designed to be used mostly with OpenGL and some mapping or data reorganization might be needed otherwise.
 
-Yet the rendering is integral part of the VTS browser and, therefore, a second library is provided, which does all the actual rendering using OpenGL or OpenGL ES.
 
-Using the rendering library makes it a lot simpler to start the development of an application on top of VTS Browser CPP.
+## Rendering _with_ the renderer library
 
-The rendering library requires OpenGL version 3.3 or OpenGL ES 3.0.
+The rendering library requires OpenGL version 3.3, OpenGL ES 3.0 or WebGL 2.
 
-## Rendering with the Renderer Library
+### OpenGL context
 
-This is as simple as:
+All functions in the renderer library expect a valid OpenGL context to be already created and bound to the calling thread.
 
-1. Create instance of `renderer::Renderer`.
-1. Call `renderer::loadGlFunctions` and pass it a function that retrieves OpenGL function pointers. This is only necessary once.
-1. Set resource load callbacks.
-1. Call `Renderer::initialize`, which loads shaders and other data.
-1. Call `Renderer::render` every frame.
-   Pass the `Camera` pointer to this function.
-1. Call `Renderer::finalize` to unload all the shaders and other data.
+The OpenGL context creation is not part of the library.
+You may use eg. [SDL](https://www.libsdl.org) to create OpenGL context.
 
-All calls into this library expect a valid OpenGL context has already been created and is bound to the current thread.
-However, the context creation is still left to to the application.
+Call `renderer::loadGlFunctions` once after you created the OpenGL context to load gl function pointers.
+This modifies global state and must be called before any thread tries to use any gl function.
 
-See [vts-browser-minimal](examples-minimal) on how the library is used.
+### Render context
 
-## Rendering without the Renderer Library
+The class `RenderContext` maintains all OpenGL resources.
+It will manage the resources created by the map as well as some of its own resources needed for rendering, eg. shaders.
 
-Structure `DrawTask` has the required data for a single draw.
-The field `DrawTask::mesh` is always valid and is the value set in the field `ResourceInfo::userData`, which should uniquely identify the mesh previously loaded.
-Field `DrawTask::texColor`, if valid, is identifier for a color texture previously loaded.
-It should modulate the color of the whole draw.
-The `DrawTask::color` is an uniform color to modulate the whole draw too.
-Field `DrawTask::texMask`, if valid, is used to mask out invalid parts of the mesh.
-Field `DrawTask::externalUv`, if true, signals the application to use second set of uv coordinates.
-Field `DrawTask::mv` is 4x4 model-view transformation matrix.
-Field `DrawTask::uvm` is 3x3 matrix for uv coordinates transformation.
-The `DrawTask::uvClip` contains left, bottom, right and top margins, in external uv coordinate system, that should be discarded in the rendering.
+Use `RenderContext::bindLoadFunctions` to set the map's load callbacks to point to the methods of this render context.
 
-Structure `CameraDraws` contains collections of `DrawTask`s separated into several categories.
-The application should first render all `CameraDraws::opaque` tasks, then all `CameraDraws::transparent`, then `CameraDraws::geodata` and optionally also `CameraDraws::infographics`.
-The _opaque_ tasks may be rendered in any order the application sees fit, but the _transparent_ tasks are expected to be rendered in the specified order.
-Moreover, the application is, of course, free to render anything in between these categories.
+Generally, you want to have one `RenderContext` in the entire application, or you can create one for each map.
 
-The `CameraDraws::camera` also contains all relevant information about the camera used for the rendering.
+### Render view
+
+Use `RenderContext::createView` to create new render view for the specified camera.
+
+The render view maintains the state necessary to render contiguous sequence of images for the specified camera.
+
+Use the method `RenderView::render` each frame to issue actual OpenGL draw calls.
+
+The method `RenderView::variables` gives you access to ids of some of the OpenGL objects managed by the render view.
+You may use it to improve the integration of VTS with your own rendering.
+Be carefull not to modify any of the state associated with any of the objects.
+
+Use `RenderView::getWorldPosition` to read stored depth value and reconstruct a 3D world space (physical SRS) coordinates
+corresponding to the provided screen space (eg. mouse) coordinates.
+
+### Modifying the rendered contents
+
+After the call `Camera::renderUpdate` and before `RenderView::render`, you may freely modify the draw commands accessible by calling `RenderView::draws`.
+
+
+## Rendering _without_ the renderer library
+
+Instances of classes `DrawSurfaceTask`, `DrawGeodataTask` and `DrawSimpleTask` each contains a command for rendering.
+Collections of these commands are in `CameraDraws`, which is acesses as `Camera::draws`.
+
+The commands are spit into several categories:
+- _opaque_ commands should be rendered first, but their respective order is not important.
+- _transparent_ commands should be rendered after the opaque and their order is significant.
+- _geodata_ commands require further processing according to the provided properties and their behavior changes significantly depending on the view.
+- _infographics_ commands provide debugging facilities, which is useful for introspection fo the data and for development of the libraries and possibly your application.
+- _colliders_ commands provide meshes that represent physical boundary conditions.
+
+Finally, the `CameraDraws::camera` contains additional relevant information about the camera used for the rendering.
+
 
 ### Resources
 
-The library needs to work with two types of resources: textures and meshes.
+The map takes care of decoding resources from any transfer format and pass them to the application via load* callbacs.
+These callbacks contain `ResourceInfo`, which the application should fill in,
+`Gpu*Spec`, which define the properties and data of the resource that the application should copy
+and `id` of the resource that the application may use to identify the resource.
 
-The Map takes care of decoding them from any transfer format, however, it needs to pass it to the application for it to render them.
-The application configures callbacks for that reason.
+#### ResourceInfo
 
-#### load* callbacks
-
-A function to load a texture or mesh must take a reference to `ResourceInfo` and `GpuTextureSpec` or `GpuMeshSpec` respectively.
-The function is obliged to set member `ResourceInfo.userData`, which is later used by the map to reference the specific texture or mesh in rendering.
+The _load*_ callback is obliged to set member `ResourceInfo.userData`, which is later used by the map to reference the specific resource in rendering.
 It should also set all the other members of the `ResourceInfo`, namely `ramMemoryCost` and `gpuMemoryCost` to indicate memory usage by that specific resource.
 
 Note: the `ResourceInfo.userData` is of type `std::shared_ptr<void>`.
@@ -81,26 +96,27 @@ The structure `GpuMeshSpec` is slightly more complex.
 The mesh is composed of multiple graphics primitives (usually triangles).
 The primitives are defined by its vertices.
 However, multiple primitives may share some of its vertices, therefore, it is common to separate all unique vertices into its own array and reference them by indices.
+The type of primitives in this mesh is given by the field `faceMode`.
 
 Each vertex may contain several data, eg. position, uv coordinates or normal coordinates, called attributes.
 These attributes are of different types and different dimensionality.
 Luckily, the attributes configuration is always the same for all vertices in a single mesh.
 
-The type of primitives in this mesh is given by the field `faceMode`.
 All the attributes configuration is in vector field `attributes`, each with fields `type`, `components` (dimensionality), `stride` and `offset`.
-The `stride` specifies the number of bytes from the beginning of one vertex to the beginning of consecutive one and the `offset` is number of bytes of the first byte of the first vertex from the beginning of the vertices buffer.
-Finally, the actual data are in [buffers](browser-buffer) `vertices` and `indices`. The count of vertices and indices is given by `verticesCount` and `indicesCount` respectively.
+The `stride` specifies the number of bytes from the beginning of one vertex to the beginning of consecutive one
+and the `offset` is number of bytes of the first byte of the first vertex from the beginning of the vertices buffer.
+
+Finally, the actual data are in [buffers](browser-buffer) `vertices` and `indices`.
+The count of vertices and indices is given by `verticesCount` and `indicesCount` respectively.
 Each vertex index is 16 bit unsigned int.
 
-## Combined Approach
+#### Font
 
-You may also choose a combination of both approaches.
-This, however, assumes that you want to use OpenGL.
+Fonts are composed of multiple resources.
+The basic - initial - resource is provided with `GpuFontSpec`,
+whose [Buffer](browser-buffer) data contains font file with some stripped data,
+and field handle of type `FontHandle`, which can later on be used to request further individual parts.
 
-You may use the renderer library to manage the resources for you (and use the corresponding classes), while doing your own rendering.
-Just set the map callbacks to the functions from the rendering library, but do not call the `renderer::render` function.
-
-
-
+The additional parts are, sometime after requesting, provided as regular textures and contain signed distance fields for the glyphs.
 
 

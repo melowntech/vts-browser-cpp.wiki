@@ -2,7 +2,7 @@
 
 [![vts-browser-ios.jpg](vts-browser-ios.jpg)](https://www.youtube.com/watch?v=BP_zyMTHVlg&feature=youtu.be)
 
-(Click the image to play)
+(Click the image to play the video)
 
 
 This application is for iPhones and iPads only.
@@ -19,7 +19,9 @@ The application also allows for search on the map.
 
 You may add custom map-configurations and browse them too.
 
-Apart from that, it is kept as simple as possible to keep the code small and ideal for learning.
+It is written in mixture of standard c++ and objective c++.
+
+Apart from the abovementioned features, it is kept as simple as possible to keep the code small and ideal for learning.
 
 
 

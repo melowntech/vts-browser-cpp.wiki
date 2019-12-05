@@ -6,7 +6,7 @@ Documentation for the whole VTS can be found at [read the docs](https://melown.r
 It focuses on general explanation of the technology like map configurations, reference frames, surfaces, bound layers etc.
 It also contains complete documentation for server components.
 
-This wiki, on the other hand, focuses solely on the native browser libraries.
+This wiki, on the other hand, focuses solely on the c++ browser libraries.
 
 ## Repository Contents
 
@@ -18,10 +18,16 @@ This repository contains two libraries:
 Moreover, there are several example applications:
 
 - [vts-browser-desktop](examples-desktop) - comprehensive application build for desktops
+- [vts-browser-minimal](examples-minimal) - skeleton for a simple application in C or C++
 - [vts-browser-ios](examples-ios) - simple application with touch controls
-- [vts-browser-minimal](examples-minimal) - skeleton for a simple application
+- the repository contains several more examples that are not covered here
+  - minimal QT application
+  - minimal C# application
+  - example UWP application
+  - web assembly application with SDL
+  - web assembly application with html5 canvas directly
 
-Dependency graph:
+Example dependency graph:
 
 ![vts-browser-architecture.png](vts-browser-architecture.png)
 

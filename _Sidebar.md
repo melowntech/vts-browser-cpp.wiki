@@ -11,9 +11,9 @@
 
 - [Concepts](concepts-concepts)
 - [Skeleton](concepts-skeleton)
-- [Navigation](concepts-navigation)
 - [Camera](concepts-camera)
 - [Rendering](concepts-rendering)
+- [Navigation](concepts-navigation)
 - [Threads](concepts-threads)
 
 ### Browser:

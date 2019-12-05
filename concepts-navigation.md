@@ -1,5 +1,12 @@
 # Navigation
 
+Navigation is used to provide user friendly and map like controls over a camera.
+
+New navigation instance is obtained as `Camera::createNavigation`.
+
+Each camera may have at most one navigation associated with it.
+When a new navigation is created, the previous navigation of the camera is disassociated from the camera and may not be used any more.
+
 ## Pan, Rotate and Zoom
 
 These methods of class `Navigation` are designed for incremental changes made by user.

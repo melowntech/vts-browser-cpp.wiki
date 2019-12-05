@@ -1,28 +1,39 @@
 # Thread Model
 
 To maximize the experience, the rendering process should be as fluent as possible.
-However, some operations, like disk accesses or resource decoding, may take quite long time.
+However, some operations, like disk accesses or resource decoding, may take quite a long time.
 Therefore such operations should be moved to separate thread.
 
-The library is designed to work basically with two threads.
+## Render thread
 
-- The original thread, in which the map was created, also called render thread.
-  It is used to render, navigate or change any configuration and should be fluent and responsive.
-- The other thread, called data thread, is used for the time consuming tasks.
-  It manages all resources, from downloading, through decoding to unloading.
+This is the original thread, in which the map was created.
+It is used to render, navigate or change any configuration and should be fluent and responsive.
 
-## Render Context
+Methods `Map::renderInitialize`, `Map::renderUpdate`, `Map::renderFinalize` and `Camera::renderUpdate` should be called on this thread.
 
-The resource _load*_ callbacks are called from the data thread.
+Note that none of these methods actually render anything and therefore do not require acces to OpenGL context.
+
+## Data thread
+
+This thread is used for transferring the resources to the application.
+
+Methods `Map::dataInitialize`, `Map::dataUpdate` and `Map::dataFinalize` should all be called on this thread.
+
+Alternatively, the method `Map::dataAllRun` can replace _all_ the abovementioned methods and give control over the thread to the map.
+This is more cpu friendly, as the map will wake up the thread as needed only, instead of periodically checking if there is any work to be done.
+Note that the `Map::dataAllRun` will not return until `Map::renderFinalize` is called on another thread.
+
+### Render Context
+
+The resource _load*_ callbacks are called from the `Map::dataUpdate`, which is run on data thread.
 As those callbacks are used to pass the textures and meshes to the gpu, an OpenGL context needs to be bound on that thread.
-You may somehow lock the threads and rebound OpenGL context to the thread where it is needed, but that would cause a lot of overhead and long latencies, which is against the whole purpose of the data thread.
-A good solution is to have two OpenGL contexts that are configured to share resources.
-This works surprisingly good on desktop computers as well as on iPhones and iPads. 
+The best way is to have two OpenGL contexts that are configured to share resources.
+This works surprisingly good on desktop computers as well as on iPhones and iPads.
 
 ## Content Fetcher
 
-The browser is designed in a way such that the content fetcher may also use separate threads.
-You just pass the shared pointer to any thread and fill in the response.
+The browser is designed in a way such that the content fetcher may also use separate thread(s).
+You just pass the FetchTask to any thread and fill in the response.
 The `FetchTask::fetchDone` method can be called from _any_ thread too.
 
 

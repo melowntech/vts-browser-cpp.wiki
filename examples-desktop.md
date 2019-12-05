@@ -4,7 +4,7 @@
 
 You may see most of the capabilities of the VTS Browser CPP library here.
 
-Navigation on the map should be intuitive and is very similar to what is in the web browser counterpart [VTS Browser JS](https://github.com/Melown/vts-browser-js).
+Navigation on the map should be intuitive and is very similar to what is in the web browser counterpart [VTS Browser JS](https://github.com/melowntech/vts-browser-js).
 If you find it too slow or too fast, you may change the sensitivity in the _Options_ panel.
 
 In the _Options_ panel, you may switch different modes of loading resources, navigation modes, rendering options and more.
@@ -24,16 +24,17 @@ The entire position can be copied to or from clipboard.
 
 The _Views_ panel allows to switch in between multiple map config urls, if they were provided when launching the program.
 Furthermore, you may change between the named [views](browser-view) that are available in some map configurations, or design one of your own.
+Geodata layers and their styles can also be edited here, including adding new monolithic layer with custom features.
 
 In the _Marks_ panel you see a list of all marks you have placed.
-To place a mark, you point your cursor to the point and press *M*.
+To place a mark, you point your cursor at the point and press *M*.
 In the list there are (euclidean) distances between consecutive points and a grand total distance.
 When viewing details of a mark, there are exact coordinates (in the SRS specified in the _Position_ panel), and an option to go to that location or to delete that mark.
 These marks are entirely application specific feature.
 
 Finally, the _Search_ panel shows [search](browser-search) input bar and results.
 
-The application also uses [SDL](https://www.libsdl.org), a library that provides window creation and event handling in a portable way.
+The application uses [SDL](https://www.libsdl.org), a library that provides window creation and event handling in a portable way.
 
 
 
