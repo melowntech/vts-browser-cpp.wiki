@@ -19,13 +19,13 @@ Moreover, there are several example applications:
 
 - [vts-browser-desktop](examples-desktop) - comprehensive application build for desktops
 - [vts-browser-minimal](examples-minimal) - skeleton for a simple application in C or C++
+- [vts-browser-wasm](examples-wasm) - web assembly with html5 canvas example
 - [vts-browser-ios](examples-ios) - simple application with touch controls
-- the repository contains several more examples that are not covered here
-  - minimal QT application
-  - minimal C# application
-  - example UWP application
+- the repository contains several more examples that are not covered here:
+  - QT application
+  - C# application
+  - UWP application
   - web assembly application with SDL
-  - web assembly application with html5 canvas directly
 
 Example dependency graph:
 

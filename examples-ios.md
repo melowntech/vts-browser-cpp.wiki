@@ -4,7 +4,6 @@
 
 (Click the image to play the video)
 
-
 This application is for iPhones and iPads only.
 
 It is specific by its touch controls.

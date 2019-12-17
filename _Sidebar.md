@@ -5,6 +5,7 @@
 
 - [vts-browser-desktop](examples-desktop)
 - [vts-browser-minimal](examples-minimal)
+- [vts-browser-wasm](examples-wasm)
 - [vts-browser-ios](examples-ios)
 
 ### Concepts:
