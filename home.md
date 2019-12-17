@@ -28,7 +28,6 @@ Moreover, there are several example applications:
   - web assembly application with SDL
 
 Example dependency graph:
-
 ![vts-browser-architecture.png](vts-browser-architecture.png)
 
 ## Library Concepts

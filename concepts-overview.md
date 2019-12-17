@@ -1,11 +1,15 @@
-# Skeleton
+# Overview
 
-We highly recommend to take a look at the [minimal application example](examples-minimal).
+Before you start, we highly recommend to take a look
+at the [minimal application example](examples-minimal).
+
+Dependency graph of most important classes:
+![vts-class-overview.png](vts-class-overview.png)
 
 ## Map
 
 Map class is the foundation of the whole application.
-It keeps track of current map config and maintains all resources.
+It keeps track of current mapconfig and maintains all resources.
 
 ## Camera
 
@@ -32,7 +36,7 @@ The map is then initialized by calling `Map::dataInitialize` and `Map::renderIni
 
 Next, you need to configure [callbacks](browser-callbacks) through which the Map provides the application with downloaded resources.
 
-Lastly a call to `Map::setMapConfigPath` configures an url to a map config and, optionally, an url to authentication token.
+Lastly a call to `Map::setMapConfigPath` configures an url to a mapconfig and, optionally, an url to authentication token.
 
 ## Main Loop
 

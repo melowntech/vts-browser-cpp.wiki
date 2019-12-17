@@ -51,13 +51,13 @@ After the call `Camera::renderUpdate` and before `RenderView::render`, you may f
 ## Rendering _without_ the renderer library
 
 Instances of classes `DrawSurfaceTask`, `DrawGeodataTask` and `DrawSimpleTask` each contains a command for rendering.
-Collections of these commands are in `CameraDraws`, which is acesses as `Camera::draws`.
+Collections of these commands are in `CameraDraws`, which is accessed as `Camera::draws`.
 
 The commands are spit into several categories:
 - _opaque_ commands should be rendered first, but their respective order is not important.
 - _transparent_ commands should be rendered after the opaque and their order is significant.
 - _geodata_ commands require further processing according to the provided properties and their behavior changes significantly depending on the view.
-- _infographics_ commands provide debugging facilities, which is useful for introspection fo the data and for development of the libraries and possibly your application.
+- _infographics_ commands provide debugging facilities, which is useful for introspection of the data and for development of the libraries and possibly your application.
 - _colliders_ commands provide meshes that represent physical boundary conditions.
 
 Finally, the `CameraDraws::camera` contains additional relevant information about the camera used for the rendering.

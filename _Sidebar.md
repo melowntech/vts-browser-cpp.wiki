@@ -11,7 +11,7 @@
 ### Concepts:
 
 - [Concepts](concepts-concepts)
-- [Skeleton](concepts-skeleton)
+- [Overview](concepts-overview)
 - [Camera](concepts-camera)
 - [Rendering](concepts-rendering)
 - [Navigation](concepts-navigation)
