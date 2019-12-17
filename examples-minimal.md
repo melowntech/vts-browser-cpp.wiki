@@ -11,7 +11,7 @@ You may look at its
 [source code in C++](https://github.com/melowntech/vts-browser-cpp/blob/master/browser/src/vts-browser-minimal-cpp/main.cpp)
 or [source code in C](https://github.com/melowntech/vts-browser-cpp/blob/master/browser/src/vts-browser-minimal-c/main.c).
 
-The examples use [SDL](https://www.libsdl.org), a library that provides window creation and event handling capabilities in a portable way.
+The example uses [SDL](https://www.libsdl.org), a library that provides window creation and event handling capabilities in a portable way.
 
 The examples use both libraries that are part of this repository.
 

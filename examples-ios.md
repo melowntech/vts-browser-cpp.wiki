@@ -1,7 +1,6 @@
 # VTS Browser IOS
 
 [![vts-browser-ios.jpg](vts-browser-ios.jpg)](https://www.youtube.com/watch?v=BP_zyMTHVlg&feature=youtu.be)
-
 (Click the image to play the video)
 
 This application is for iPhones and iPads only.
@@ -20,7 +19,7 @@ You may add custom map-configurations and browse them too.
 
 It is written in mixture of standard c++ and objective c++.
 
-Apart from the abovementioned features, it is kept as simple as possible to keep the code small and ideal for learning.
+Apart from the abovementioned features, it is kept as simple as possible to keep the code small and good for learning.
 
 
 
