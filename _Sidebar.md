@@ -16,6 +16,7 @@
 - [Rendering](concepts-rendering)
 - [Navigation](concepts-navigation)
 - [Threads](concepts-threads)
+- [Options](concepts-options)
 
 ### Browser:
 
