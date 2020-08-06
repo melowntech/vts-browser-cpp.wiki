@@ -28,9 +28,11 @@ Properties for free layer are url for style config and vector of bound layers to
 The order of bound layers matters, unlike the order of surfaces, whose order is given by the map config, and cannot be changed in the view.
 Additionally, alpha (opacity) can be set individually for each bound layer.
 
-Finally, method `Map::removeView` removes the view from the list of named views.
+Methods `Map::setViewData` and `Map::setViewJson` can be used to add a new view, just pass in some unused name.
 
-Additionally, methods `Map::getViewJson` and `Map::setViewJson` may be used to retrieve or set view data in the json format.
+Method `Map::removeView` removes the view from the list of named views.
+
+Finally, methods `Map::getViewJson` and `Map::setViewJson` may be used to retrieve or set view data in the json format.
 
 
 

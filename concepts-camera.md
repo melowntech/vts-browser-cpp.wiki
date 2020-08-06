@@ -1,10 +1,10 @@
 # Camera
 
-Camera takes eye position, target position, up vector, viewport size
-and few more configuration options
+Camera takes eye position, target position, up vector, viewport size and few more configuration options
 and provides the application with instructions what to render and where.
 
 New instance of camera is acquired as `Map::createCamera`.
+Multiple cameras in single map are possible.
 
 ## Viewport size
 

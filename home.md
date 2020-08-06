@@ -2,7 +2,7 @@
 
 ## VTS Documentation
 
-Documentation for the whole VTS can be found at [read the docs](https://melown.readthedocs.io/).
+Documentation for the whole VTS can be found at [read the docs](https://vts-geospatial.org/).
 It focuses on general explanation of the technology like map configurations, reference frames, surfaces, bound layers etc.
 It also contains complete documentation for server components.
 

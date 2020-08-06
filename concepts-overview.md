@@ -30,13 +30,11 @@ Use `Camera::createNavigation` to create a new one.
 ## Initialization
 
 To create the Map, you have to pass `MapCreateOptions` structure, which contains immutable configuration for the map, such as client-id or disk cache options.
-You may also pass a content fetcher instance or nullptr to let the map create a default one. See [fetcher](browser-fetcher) for more details.
-
-The map is then initialized by calling `Map::dataInitialize` and `Map::renderInitialize`.
+You may also pass custom content fetcher instance or nullptr to let the map create a default one. See [fetcher](browser-fetcher) for more details.
 
 Next, you need to configure [callbacks](browser-callbacks) through which the Map provides the application with downloaded resources.
 
-Lastly a call to `Map::setMapConfigPath` configures an url to a mapconfig and, optionally, an url to authentication token.
+Lastly a call to `Map::setMapconfigPath` configures an url to a mapconfig and, optionally, an url to authentication token.
 
 ## Main Loop
 
@@ -53,7 +51,7 @@ Finally, before the map can be destroyed, it is deinitialized by a call to `Map:
 
 ***
 
-Note: All of the _initialize_, _update_ and _finalize_ methods are in pairs to allow for use of a [secondary thread](concepts-threads) to maintain the data in a lag-free manner.
+Note: All of the _update_ and _finalize_ methods are in pairs to allow for use of a [secondary thread](concepts-threads) to maintain the data in a lag-free manner.
 
 
 

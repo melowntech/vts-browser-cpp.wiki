@@ -19,7 +19,4 @@ You may add custom map-configurations and browse them too.
 
 It is written in mixture of standard c++ and objective c++.
 
-Apart from the abovementioned features, it is kept as simple as possible to keep the code small and good for learning.
-
-
 

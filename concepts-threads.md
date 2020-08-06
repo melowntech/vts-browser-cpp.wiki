@@ -9,7 +9,7 @@ Therefore such operations should be moved to separate thread.
 This is the original thread, in which the map was created.
 It is used to render, navigate or change any configuration and should be fluent and responsive.
 
-Methods `Map::renderInitialize`, `Map::renderUpdate`, `Map::renderFinalize` and `Camera::renderUpdate` should be called on this thread.
+Methods `Map::renderUpdate`, `Map::renderFinalize` and `Camera::renderUpdate` should be called on this thread.
 
 Note that none of these methods actually render anything and therefore do not require acces to OpenGL context.
 
@@ -17,9 +17,9 @@ Note that none of these methods actually render anything and therefore do not re
 
 This thread is used for transferring the resources to the application.
 
-Methods `Map::dataInitialize`, `Map::dataUpdate` and `Map::dataFinalize` should all be called on this thread.
+Methods `Map::dataUpdate` and `Map::dataFinalize` should all be called on this thread.
 
-Alternatively, the method `Map::dataAllRun` can replace _all_ the abovementioned methods and give control over the thread to the map.
+Alternatively, the method `Map::dataAllRun` can replace both abovementioned methods and give control over the thread to the map.
 This is more cpu friendly, as the map will wake up the thread as needed only, instead of periodically checking if there is any work to be done.
 Note that the `Map::dataAllRun` will not return until `Map::renderFinalize` is called on another thread.
 

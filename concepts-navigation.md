@@ -16,7 +16,7 @@ You pass in directly the differences in mouse position since last frame, measure
 
 These setters/getters directly change/retrieve the target position of the map.
 
-The _point_ is the actual position given in navigation coordinates.
+The _point_ is the target position given in navigation coordinates.
 The _rotation_ is pitch, yaw and roll in degrees.
 The _view extent_ is physical length that should be entirely visible in the camera, at the distance of the center of orbit.
 And the _fov_ (field of view) is angle in degrees, at which the camera sees the view extent.
@@ -36,11 +36,9 @@ There are several options:
 
 Method `Map::resetAltitude` will move the current position vertically to sit directly on the terrain.
 
-Methods `Map::setPositionJson` and `Map::getPositionJson` set or retrieve current position as a single json-encoded string.
-This is the format that is used in the map config itself.
-
-Methods `Map::setPositionUrl` and `Map::getPositionUrl` set or retrieve current position as a single url-encoded string.
-This is the format that the [VTS Browser JS](https://github.com/Melown/vts-browser-js) shows in the URL parameter.
+Methods `Map::setPosition` and `Map::getPosition` set or retrieve current position as a single set of parameters.
+The position can be converted to/from json or url format or manipulated directly.
+The json format is used in the map config and the url format is useful for copying from/to the javascript browser.
 
 ## Navigation Modes
 
@@ -49,7 +47,7 @@ These two are the basic navigation modes.
 - Azimuthal - the camera is always aligned north-up and is forbidden to move too close to the poles.
 - Free - yaw rotation is unlimited and the camera may move freely over poles.
 
-However, as the azimuthal mode implies limitations that are unnecessary in close zoom levels, and as the free mode allows people to lose context, the best option is to somehow switch between these two.
+However, as the azimuthal mode implies limitations that are unnecessary in close zoom levels, and the free mode allows people to lose context, the following modes are compromises bewteen the two.
 
 - Dynamic - the navigation starts as if in azimuthal mode and switches to free mode when the camera gets too close to a pole, or when the camera orientation is changed.
 - Seamless - allows to switch between the two basic modes back and forth based on the zoom level with a smooth transition.

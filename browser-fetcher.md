@@ -13,14 +13,14 @@ The default fetcher on linux may be initialized multiple times without problems 
 
 Method `Fetcher::fetch` is called by the library whenever it needs to download a resource.
 It will pass a shared pointer to `FetchTask`.
-`FetchTask::queryUrl` is the url which should be downloaded and field `FetchTask::queryHeaders` is an array of http headers, which should be added to the request (or overwrite it).
+`FetchTask::Query::url` is the url which should be downloaded and field `FetchTask::Query::headers` is an array of http headers, which should be added to the request (or overwrite it).
 This method must not block.
 
 Whenever the fetcher finishes a task (successfully or not), it should fill in all response-related fields it can, and call `FetchTask::fetchDone`.
-Field `FetchTask::replyCode` should contain the _http status code_.
-If the client is beeing redirected, the new address goes to the field `FetchTask::replyRedirectUrl`.
-If the download was successful, [buffer](browser-buffer) `FetchTask::contentData` should be filled with the response data (without any headers)
-and `FetchTask::contentType` should be the content of http header _Content-Type_.
+Field `FetchTask::Reply::code` should contain the _http status code_.
+If the client is beeing redirected, the new address goes to the field `FetchTask::Reply::redirectUrl`.
+If the download was successful, [buffer](browser-buffer) `FetchTask::Reply::content` should be filled with the response data (without any headers)
+and `FetchTask::Reply::contentType` should be the content of http header _Content-Type_.
 The method `FetchTask::fetchDone` may be called from any thread.
 
 ***

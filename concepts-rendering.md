@@ -17,7 +17,7 @@ The OpenGL context creation is not part of the library.
 You may use eg. [SDL](https://www.libsdl.org) to create OpenGL context.
 
 Call `renderer::loadGlFunctions` once after you created the OpenGL context to load gl function pointers.
-This modifies global state and must be called before any thread tries to use any gl function.
+This modifies global state and must be called before any threads tries to use any gl function.
 
 ### Render context
 
@@ -43,14 +43,29 @@ Be carefull not to modify any of the state associated with any of the objects.
 Use `RenderView::getWorldPosition` to read stored depth value and reconstruct a 3D world space (physical SRS) coordinates
 corresponding to the provided screen space (eg. mouse) coordinates.
 
+### More detailed frame rendering
+
+The `RenderView::render` is, in fact, just a convenience wrapper around few other methods that can be used instead.
+
+Call these four methods, in this order, in every frame: `RenderView::renderInitialize`, `RenderView::renderSurfaces`, `RenderView::renderGeodata`, `RenderView::renderFinalize`.
+
+The renderInitialize method will resize render buffers, if needed, and clear them, etc. It is mandatory to call it every frame.
+
+The methods renderSurfaces and renderGeodata are optional.
+
+Finally, the renderFinalize is mandatory and copies the rendered image into the selected target framebuffer or texture, possibly resolving multisampled buffers.
+
+You may interleave these methods with any custom rendering commands, however, you are responsible to restore all OpenGL state that you modify.
+
 ### Modifying the rendered contents
 
-After the call `Camera::renderUpdate` and before `RenderView::render`, you may freely modify the draw commands accessible by calling `RenderView::draws`.
+After the call `Camera::renderUpdate` and before `RenderView::render`, you may freely modify the draw commands accessible by calling `Camera::draws`.
 
 
 ## Rendering _without_ the renderer library
 
 Instances of classes `DrawSurfaceTask`, `DrawGeodataTask` and `DrawSimpleTask` each contains a command for rendering.
+Class `DrawColliderTask` provides meshes for physics engines.
 Collections of these commands are in `CameraDraws`, which is accessed as `Camera::draws`.
 
 The commands are spit into several categories:
@@ -94,28 +109,30 @@ Finally, the attributes `filterMode` and `wrapMode` define how the texture shoul
 The structure `GpuMeshSpec` is slightly more complex.
 
 The mesh is composed of multiple graphics primitives (usually triangles).
+The type of primitives in this mesh is given by the field `faceMode`.
+
 The primitives are defined by its vertices.
 However, multiple primitives may share some of its vertices, therefore, it is common to separate all unique vertices into its own array and reference them by indices.
-The type of primitives in this mesh is given by the field `faceMode`.
+If no vertices are being shared, the `indicesCount` is zero.
 
 Each vertex may contain several data, eg. position, uv coordinates or normal coordinates, called attributes.
 These attributes are of different types and different dimensionality.
 Luckily, the attributes configuration is always the same for all vertices in a single mesh.
 
-All the attributes configuration is in vector field `attributes`, each with fields `type`, `components` (dimensionality), `stride` and `offset`.
+All the attributes configuration is in array field `attributes`, each with fields `type`, `components` (dimensionality), `stride` and `offset`.
 The `stride` specifies the number of bytes from the beginning of one vertex to the beginning of consecutive one
 and the `offset` is number of bytes of the first byte of the first vertex from the beginning of the vertices buffer.
 
 Finally, the actual data are in [buffers](browser-buffer) `vertices` and `indices`.
 The count of vertices and indices is given by `verticesCount` and `indicesCount` respectively.
-Each vertex index is 16 bit unsigned int.
+Each vertex index is 16 or 32 bit unsigned int, depending on the `indexMode`.
 
 #### Font
 
 Fonts are composed of multiple resources.
 The basic - initial - resource is provided with `GpuFontSpec`,
 whose [Buffer](browser-buffer) data contains font file with some stripped data,
-and field handle of type `FontHandle`, which can later on be used to request further individual parts.
+and field `handle` of type `FontHandle`, which can later on be used to request further individual parts.
 
 The additional parts are, sometime after requesting, provided as regular textures and contain signed distance fields for the glyphs.
 
